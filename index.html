@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Precio de la luz PVPC</title>
+<meta name="description" content="Precio PVPC por horas: ayer, hoy y mañana">
+<meta name="theme-color" content="#257de0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Luz PVPC">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="viz-root">
+  <header>
+    <h1>⚡ Precio de la luz</h1>
+    <p class="sub">PVPC 2.0TD · península · €/kWh</p>
+  </header>
+
+  <nav class="filtros" role="tablist" aria-label="Día">
+    <button role="tab" data-dia="ayer">Ayer</button>
+    <button role="tab" data-dia="hoy" aria-selected="true">Hoy</button>
+    <button role="tab" data-dia="manana">Mañana</button>
+  </nav>
+
+  <p id="fecha" class="fecha"></p>
+
+  <section id="tiles" class="tiles" aria-live="polite"></section>
+
+  <section class="grafica-card">
+    <div id="grafica" class="grafica"></div>
+    <div id="tooltip" class="tooltip" hidden></div>
+    <p class="leyenda">
+      <span><i class="m barata"></i>Más barata</span>
+      <span><i class="m cara"></i>Más cara</span>
+      <span><i class="m ahora"></i>Hora actual</span>
+    </p>
+  </section>
+
+  <p id="mensaje" class="mensaje" hidden></p>
+
+  <details class="tabla-card">
+    <summary>Ver todas las horas</summary>
+    <table id="tabla"><thead><tr><th>Hora</th><th>€/kWh</th></tr></thead><tbody></tbody></table>
+  </details>
+
+  <footer>
+    Datos: Red Eléctrica (REE). Precio de la energía con peajes y cargos, sin impuestos.
+    <br><span id="actualizado"></span>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+:root {
+  color-scheme: light;
+  --surface-0: #f4f5f7;
+  --surface-1: #ffffff;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --grid: #e3e3e3;
+  --bar: #257de0;
+  --barata: #008a17;
+  --cara: #ec4647;
+  --accent: #257de0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --surface-0: #0f0f0f;
+    --surface-1: #191919;
+    --text-primary: #efefef;
+    --text-secondary: #9c9c9c;
+    --grid: #2e2e2e;
+    --bar: #338ced;
+    --barata: #0aac23;
+    --cara: #eb6263;
+    --accent: #338ced;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--surface-0); color: var(--text-primary);
+  font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+main { max-width: 720px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 24px); }
+h1 { margin: 0; font-size: 1.5rem; }
+.sub, .fecha, footer { color: var(--text-secondary); }
+.sub { margin: 2px 0 16px; font-size: .9rem; }
+.filtros { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--surface-1); border-radius: 12px; padding: 4px; gap: 4px; }
+.filtros button {
+  border: 0; background: transparent; color: var(--text-primary); font: inherit; font-weight: 600;
+  padding: 10px 0; border-radius: 9px; cursor: pointer;
+}
+.filtros button[aria-selected="true"] { background: var(--accent); color: #fff; }
+.fecha { margin: 12px 2px; }
+.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (min-width: 560px) { .tiles { grid-template-columns: repeat(4, 1fr); } }
+.tile { background: var(--surface-1); border-radius: 12px; padding: 12px; }
+.tile .k { font-size: .8rem; color: var(--text-secondary); display: flex; align-items: center; gap: 6px; }
+.tile .v { font-size: 1.45rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tile .d { font-size: .8rem; color: var(--text-secondary); }
+.grafica-card, .tabla-card { background: var(--surface-1); border-radius: 12px; padding: 12px; margin-top: 12px; position: relative; }
+.grafica svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.grafica text { fill: var(--text-secondary); font-size: 11px; font-variant-numeric: tabular-nums; }
+.grafica .grid { stroke: var(--grid); stroke-width: 1; }
+.grafica .bar { fill: var(--bar); }
+.grafica .bar.barata { fill: var(--barata); }
+.grafica .bar.cara { fill: var(--cara); }
+.grafica .bar.dim { opacity: .45; }
+.grafica .ahora-line { stroke: var(--text-primary); stroke-width: 2; stroke-dasharray: 3 3; }
+.grafica .sel { fill: var(--text-primary); opacity: .08; }
+.leyenda { display: flex; gap: 14px; flex-wrap: wrap; font-size: .8rem; color: var(--text-secondary); margin: 8px 0 0; }
+.m { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.m.barata { background: var(--barata); } .m.cara { background: var(--cara); }
+.m.ahora { border: 2px dashed var(--text-primary); width: 2px; border-width: 0 0 0 2px; border-radius: 0; height: 12px; }
+.tooltip {
+  position: absolute; pointer-events: none; background: var(--text-primary); color: var(--surface-1);
+  padding: 6px 9px; border-radius: 8px; font-size: .85rem; white-space: nowrap; transform: translate(-50%, -100%);
+  font-variant-numeric: tabular-nums;
+}
+.mensaje { background: var(--surface-1); border-radius: 12px; padding: 16px; text-align: center; color: var(--text-secondary); }
+summary { cursor: pointer; font-weight: 600; }
+table { width: 100%; border-collapse: collapse; margin-top: 8px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--grid); }
+td:last-child, th:last-child { text-align: right; }
+tr.barata td:first-child::after { content: " · más barata"; color: var(--text-secondary); font-size: .8rem; }
+tr.cara td:first-child::after { content: " · más cara"; color: var(--text-secondary); font-size: .8rem; }
+footer { font-size: .78rem; margin-top: 18px; text-align: center; }
