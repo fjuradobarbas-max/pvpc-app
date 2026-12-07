@@ -69,6 +69,24 @@ const manana = fechas[2];
 const rutaEstado = 'data/estado.json';
 const estado = existsSync(rutaEstado) ? JSON.parse(await readFile(rutaEstado, 'utf8')) : {};
 const forzar = process.env.FORZAR_AVISO === 'true';
+if (process.env.PRUEBA === 'true') {
+  // Aviso de prueba con los precios de hoy.
+  const { horas } = JSON.parse(await readFile(`data/${fechas[1]}.json`, 'utf8'));
+  const min = horas.reduce((a, b) => (b.precio < a.precio ? b : a));
+  const max = horas.reduce((a, b) => (b.precio > a.precio ? b : a));
+  const res = await fetch('https://ntfy.sh/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      topic: config.ntfyTopic,
+      title: 'Prueba: Luz PVPC funcionando ✅',
+      message: `Así llegará el aviso diario (precios de hoy):\n🟢 Más barata: ${tramo(min)} · ${fmt(min.precio)} €/kWh\n🔴 Más cara: ${tramo(max)} · ${fmt(max.precio)} €/kWh`,
+      tags: ['zap'],
+      click: config.appUrl
+    })
+  });
+  console.log(`Aviso de prueba ntfy: ${res.status}`);
+}
 if (existsSync(`data/${manana}.json`) && (forzar || (horaMadrid() >= 20 && estado.ultimoAviso !== manana))) {
   const { horas } = JSON.parse(await readFile(`data/${manana}.json`, 'utf8'));
   const min = horas.reduce((a, b) => (b.precio < a.precio ? b : a));

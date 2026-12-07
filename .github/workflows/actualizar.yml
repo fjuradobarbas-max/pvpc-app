@@ -16,6 +16,10 @@ on:
         description: 'Enviar el aviso aunque ya se haya enviado hoy'
         type: boolean
         default: false
+      prueba:
+        description: 'Enviar un aviso de prueba con los precios de hoy'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -35,6 +39,7 @@ jobs:
       - run: node scripts/actualizar.mjs
         env:
           FORZAR_AVISO: ${{ inputs.forzar_aviso }}
+          PRUEBA: ${{ inputs.prueba }}
       - name: Guardar datos
         run: |
           git config user.name "github-actions[bot]"
